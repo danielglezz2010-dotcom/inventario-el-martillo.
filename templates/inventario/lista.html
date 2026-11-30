@@ -6,7 +6,7 @@
 <form method="get" class="row g-2 mb-4">
     <div class="col-md-8">
         <input type="text" name="q" value="{{ q }}" class="form-control"
-               placeholder="Buscar por nombre, código de barras o categoría...">
+            placeholder="Buscar por nombre, código de barras o categoría...">
     </div>
     <div class="col-auto">
         <button type="submit" class="btn btn-primary">Buscar</button>
@@ -22,6 +22,11 @@
     {% for p in productos %}
     <div class="col">
         <div class="card h-100 shadow-sm">
+            {% if p.imagen %}
+                <img src="{{ p.imagen.url }}" class="card-img-top" alt="{{ p.nombre }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+                <img src="https://via.placeholder.com/300x200?text=Sin+Imagen" class="card-img-top" alt="Sin imagen">
+            {% endif %}
             <div class="card-body">
                 <h5 class="card-title">{{ p.nombre }}</h5>
                 <h6 class="card-subtitle mb-2 text-muted">{{ p.categoria.nombre }}</h6>

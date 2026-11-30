@@ -19,6 +19,9 @@ from django.urls import path
 from django.urls import path, include
 from django.contrib.auth import views as auth_views
 from django.views.generic import RedirectView
+from django.conf import settings
+from django.conf.urls.static import static
+
 
 urlpatterns = [
     path('', RedirectView.as_view(pattern_name='producto_lista', permanent=False)),
@@ -27,3 +30,8 @@ urlpatterns = [
     path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('inventario/', include('inventario.urls')),
 ]
+# Permite visualizar imágenes subidas durante el desarrollo local
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+

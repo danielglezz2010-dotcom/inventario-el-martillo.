@@ -134,3 +134,10 @@ LOGOUT_REDIRECT_URL = 'producto_lista'
 MESSAGE_TAGS = {
     messages.ERROR: 'danger',
 }
+import os
+
+# URL pública para acceder a los archivos subidos
+MEDIA_URL = '/media/'
+
+# Carpeta física en tu computadora donde Django guardará las imágenes
+MEDIA_ROOT = BASE_DIR / 'media'
